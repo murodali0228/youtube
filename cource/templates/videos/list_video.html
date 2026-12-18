@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}
+    Video
+{% endblock %}
+{% block content %}
+    <h1>
+        Barcha videolar ro'yxati
+    </h1>
+    <form>
+        <input name="search" value="{{ search }}" placeholder="video qidiring">
+        <button>
+            search
+        </button>
+    </form>
+    {% for i in videos %}
+        {{ i.title }}
+        {% if i.video %}
+            <video width="500" controls>
+                <source src="{{ i.video.url }}">
+            </video>
+        {% else %}
+            <h1>
+                video yuklanmagan!
+            </h1>
+        {% endif %}
+        <br><br>
+    {% empty %}
+        <h1>
+            video mavjud emas
+        </h1>
+    {% endfor %}
+{% endblock %}

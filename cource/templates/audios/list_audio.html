@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}
+    Audio
+{% endblock %}
+{% block content %}
+    <h1>
+        Barcha audiolar ro'yxati
+    </h1>
+    <form>
+        <input name="search" value="{{ search }}" placeholder="audio qidiring">
+        <button>
+            search
+        </button>
+    </form>
+    {% for i in audios %}
+        {{ i.title }}
+        {% if i.audio %}
+<audio controls>
+    <source src="{{ i.audio.url }}" >
+</audio>
+        {% else %}
+            <h1>
+                audio yuklanmagan!
+            </h1>
+        {% endif %}
+        <br><br>
+    {% empty %}
+        <h1>
+            auudio mavjud emas
+        </h1>
+    {% endfor %}
+{% endblock %}

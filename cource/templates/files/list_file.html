@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}
+    File
+{% endblock %}
+{% block content %}
+    <h1>
+        Barcha file ro'yxati
+    </h1>
+    <form>
+        <input name="search" value="{{ search }}" placeholder="file qidiring">
+        <button>
+            search
+        </button>
+    </form>
+    {% for i in files %}
+        {{ i.title }}
+        {% if i.file %}
+    <a href="{{ i.file.url }}" download> Faylni yuklab olish</a>
+        {% else %}
+            <h1>
+                file yuklanmagan!
+            </h1>
+        {% endif %}
+        <br><br>
+    {% empty %}
+        <h1>
+            file mavjud emas
+        </h1>
+    {% endfor %}
+{% endblock %}
