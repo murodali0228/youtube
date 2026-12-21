@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}
+    detail audio
+{% endblock %}
+
+{% block content %}
+    <h1>
+        {{ audio.title }} haqida to'liq ma'lumot
+    </h1>
+    <h2>
+        audio nomi: {{ audio.title }}
+    </h2>
+    {% if audio.audio %}
+        <audio controls>
+            <source src="{{ i.audio.url }}">
+        </audio>
+    {% endif %}
+    <form action="{% url 'audios' %}">
+        <button>
+            orqaga
+        </button>
+    </form>
+{% endblock %}

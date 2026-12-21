@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}
+    detail photo
+{% endblock %}
+
+{% block content %}
+    <h1>
+        {{ photo.title }} haqida to'liq ma'lumot
+    </h1>
+    <h2>
+        rasm nomi: {{ photo.title }}
+    </h2>
+    {% if photo.photo %}
+        <img src="{{ i.photo.url }}" width="500" alt="{{ photo.title }}">
+    {% endif %}
+    <form action="{% url 'photos' %}">
+        <button>
+            orqaga
+        </button>
+    </form>
+{% endblock %}

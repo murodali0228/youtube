@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}
+    detail file
+{% endblock %}
+
+{% block content %}
+    <h1>
+        {{ file.title }} haqida to'liq ma'lumot
+    </h1>
+    <h2>
+        fayl nomi: {{ file.title }}
+    </h2>
+    {% if file.file %}
+        <h2>
+            <a href="{{ i.file.url }}" download>Faylni yuklab olish</a>
+        </h2>
+    {% endif %}
+    <form action="{% url 'files' %}">
+        <button>
+            orqaga
+        </button>
+    </form>
+{% endblock %}
