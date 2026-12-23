@@ -12,7 +12,7 @@
     </h2>
     {% if audio.audio %}
         <audio controls>
-            <source src="{{ i.audio.url }}">
+            <source src="{{ audio.audio.url }}">
         </audio>
     {% endif %}
     <form action="{% url 'audios' %}">

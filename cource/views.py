@@ -1,8 +1,8 @@
 from django.db.models import Q
-from django.shortcuts import render, redirect,get_object_or_404
+from django.shortcuts import render,  redirect, get_object_or_404
 from django.views import View
 from .models import Photo,Video,Audio, File
-from .forms import PhotoForm, VideoForm, AudioForm, FileForm
+from .forms import VideoForm, PhotoForm, FileForm, AudioForm
 class HomeView(View):
     def get(self, request):
         return render(
@@ -27,17 +27,14 @@ class PhotoView(View):
             }
         )
 
-    def get(self, request):
-        form = PhotoForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('photos')
-        photos = Photo.objects.all()
-        return render(request, 'photo.html', {'photos': photos, 'form': form})
 class DetailPhotoView(View):
     def get(self, request, pk):
-        photo = get_object_or_404(Photo, pk=pk)
-        return render(request, 'detail_photo.html', {'photo': photo})
+        photos = get_object_or_404(Photo, pk=pk)
+        return render(
+            request, 'photos/detail_photo.html',
+            {'photos': photos,}
+
+        )
 
 class VideoView(View):
     def get(self, request):
@@ -57,18 +54,14 @@ class VideoView(View):
             }
         )
 
-    def get(self, request):
-        form = VideoForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('videos')
-        videos = Video.objects.all()
-        return render(request, 'video.html', {'videos': videos, 'form': form})
-
 class DetailVideoView(View):
     def get(self, request, pk):
-        video = get_object_or_404(Video, pk=pk)
-        return render(request, 'detail_video.html', {'video': video})
+        videos = get_object_or_404(Video, pk=pk)
+        return render(
+            request, 'videos/detail_video.html',
+            {'videos': videos,}
+
+        )
 
 class AudioView(View):
     def get(self, request):
@@ -87,19 +80,15 @@ class AudioView(View):
                 'search': search,
             }
         )
-
-    def post(self, request):
-        form = AudioForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('audios')
-        audios = Audio.objects.all()
-        return render(request, 'audio.html', {'audios': audios, 'form': form})
-
 class DetailAudioView(View):
     def get(self, request, pk):
-        audio = get_object_or_404(Audio, pk=pk)
-        return render(request, 'detail_audio.html', {'audio': audio})
+        audios = get_object_or_404(Audio, pk=pk)
+        return render(
+            request, 'audios/detail_audio.html',
+            {'audios': audios,}
+
+        )
+
 class FileView(View):
     def get(self, request):
         search = request.GET.get('search', '')
@@ -118,15 +107,11 @@ class FileView(View):
             }
         )
 
-    def get(self, request):
-        form = FileForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('files')
-        files = File.objects.all()
-        return render(request, 'file.html', {'files': files, 'form': form})
-
 class DetailFileView(View):
     def get(self, request, pk):
-        file = get_object_or_404(File, pk=pk)
-        return render(request, 'detail_file.html', {'file': file})
+        files = get_object_or_404(File, pk=pk)
+        return render(
+            request, 'files/detail_file.html',
+            {'files': files,}
+
+        )

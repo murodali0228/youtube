@@ -12,7 +12,7 @@
     </h2>
     {% if video.video %}
         <video width="500" controls>
-            <source src="{{ i.video.url }}">
+            <source src="{{ video.video.url }}">
         </video>
     {% endif %}
     <form action="{% url 'videos' %}">

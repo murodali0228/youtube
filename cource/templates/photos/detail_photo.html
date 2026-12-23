@@ -5,13 +5,13 @@
 
 {% block content %}
     <h1>
-        {{ photo.title }} haqida to'liq ma'lumot
+        {{ photos.title }} haqida to'liq ma'lumot
     </h1>
     <h2>
-        rasm nomi: {{ photo.title }}
+        rasm nomi: {{ photos.title }}
     </h2>
     {% if photo.photo %}
-        <img src="{{ i.photo.url }}" width="500" alt="{{ photo.title }}">
+        <img src="{{ photo.photo.url }}" width="500" alt="{{ photo.title }}">
     {% endif %}
     <form action="{% url 'photos' %}">
         <button>

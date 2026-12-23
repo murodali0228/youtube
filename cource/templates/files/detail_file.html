@@ -12,7 +12,7 @@
     </h2>
     {% if file.file %}
         <h2>
-            <a href="{{ i.file.url }}" download>Faylni yuklab olish</a>
+            <a href="{{ file.file.url }}" download>Faylni yuklab olish</a>
         </h2>
     {% endif %}
     <form action="{% url 'files' %}">
