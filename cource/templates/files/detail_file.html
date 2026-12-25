@@ -5,14 +5,14 @@
 
 {% block content %}
     <h1>
-        {{ file.title }} haqida to'liq ma'lumot
+        {{ files.title }} haqida to'liq ma'lumot
     </h1>
     <h2>
-        fayl nomi: {{ file.title }}
+        fayl nomi: {{ files.title }}
     </h2>
-    {% if file.file %}
+    {% if files.file %}
         <h2>
-            <a href="{{ file.file.url }}" download>Faylni yuklab olish</a>
+            <a href="{{ files.file.url }}" download>Faylni yuklab olish</a>
         </h2>
     {% endif %}
     <form action="{% url 'files' %}">
@@ -20,4 +20,10 @@
             orqaga
         </button>
     </form>
+    <a href="{% url 'delete_file' files.pk %}" >
+        <button>
+            delete
+        </button>
+
+    </a>
 {% endblock %}

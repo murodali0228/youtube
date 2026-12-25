@@ -13,7 +13,8 @@
         </button>
     </form>
     {% for i in videos %}
-        {{ i.title }}
+<a href="{% url 'detail_video' i.pk %}" >
+            {{ i.title }}
         {% if i.video %}
             <video width="500" controls>
                 <source src="{{ i.video.url }}">
@@ -28,5 +29,7 @@
         <h1>
             video mavjud emas
         </h1>
+</a>
     {% endfor %}
+<a href="{% url 'create_video' %}">+ Yangi video qo'shish</a>
 {% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}
+    Delete Audio
+{% endblock %}
+
+{% block content %}
+    <h1>
+        {{ audio.title }} ni o'chirish
+    </h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <button>
+            delete
+        </button>
+    </form>
+
+{% endblock %}

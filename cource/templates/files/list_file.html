@@ -13,7 +13,8 @@
         </button>
     </form>
     {% for i in files %}
-        {{ i.title }}
+<a href="{% url 'detail_file' i.pk %}" >
+            {{ i.title }}
         {% if i.file %}
     <a href="{{ i.file.url }}" download> Faylni yuklab olish</a>
         {% else %}
@@ -26,5 +27,7 @@
         <h1>
             file mavjud emas
         </h1>
+</a>
     {% endfor %}
+<a href="{% url 'create_file' %}">+ Yangi file qo'shish</a>
 {% endblock %}
